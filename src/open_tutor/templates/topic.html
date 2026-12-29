@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% import "_parts.html" as parts %}
+{% block title %}{{ topic.title }}{% endblock %}
+{% block main %}
+<p class="small">{{ topic.unit }}</p>
+<h1>{{ topic.title }}</h1>
+<p>{{ parts.level(state) }}</p>
+<article class="card">{{ topic.notes|md }}</article>
+<h2>Questions</h2>
+<ul class="list">{% for q in questions %}<li><a href="/c/{{ course.id }}/q/{{ q.id }}">{{ q.title }}</a></li>{% endfor %}</ul>
+<section id="notes" class="card"><h2>My notes</h2>
+{% for n in notes %}<div class="note"><p>{{ n.text }}</p><form method="post" action="/c/{{ course.id }}/t/{{ topic.id }}/notes/{{ n.id }}/delete"><button class="quiet">Delete</button></form></div>{% endfor %}
+<form method="post" action="/c/{{ course.id }}/t/{{ topic.id }}/notes"><label for="note">Write the idea in your own words</label>
+<textarea id="note" name="text" rows="2" maxlength="4000" required></textarea><button>Save note</button></form></section>
+{{ parts.talk_panel(ai, talk, ask_url, ask_error, asked, false) }}
+{% endblock %}

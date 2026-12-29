@@ -1,0 +1,21 @@
+{% macro level(state) %}<span class="level l{{ state.score }}">{{ state.level }}</span>{% if state.mistake %} <span class="level miss">open mistake</span>{% endif %}{% endmacro %}
+
+{% macro talk_panel(ai, talk, ask_url, ask_error, asked, on_question) %}
+<section id="talk" class="card">
+<h2>Ask the tutor</h2>
+{% if ai %}
+{% for m in talk %}<div class="msg {{ m.role }}">{% if m.role == 'user' %}<p>{{ m.text }}</p>{% else %}{{ m.text|md }}{% endif %}</div>{% endfor %}
+{% if ask_error %}<p class="box bad">{{ ask_error }}</p>{% endif %}
+<form method="post" action="{{ ask_url }}" data-wait="Thinking...">
+<label for="ask">Your question{% if on_question %} <small>(asking before you answer counts as help)</small>{% endif %}</label>
+<textarea id="ask" name="text" rows="3" maxlength="2000" required>{{ asked or '' }}</textarea>
+<button>Ask</button>
+</form>
+<p class="small">The tutor is a language model and can be wrong. It can't mark answers or change your levels.</p>
+{% else %}
+{% if ask_error %}<p class="box bad">{{ ask_error }}</p>{% endif %}
+<p class="small">No AI is set up, and none is needed: marking, hints, solutions and reviews come from the course files.
+To talk to a model as well, see "Add an AI tutor" in docs/SETUP.md.</p>
+{% endif %}
+</section>
+{% endmacro %}

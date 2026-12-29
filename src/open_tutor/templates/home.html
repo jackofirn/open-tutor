@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block main %}
+<h1>Courses</h1>
+<p class="lead">Your answers are checked by code. Each topic's level comes only from what you solved, and how much help you had.</p>
+{% for p in problems %}<p class="box warn">Course not loaded: {{ p }}</p>{% endfor %}
+<div class="grid">
+{% for c, s in courses %}
+<a class="card link" href="/c/{{ c.id }}">
+<h2>{{ c.title }}</h2>
+{{ c.description|md }}
+<progress max="100" value="{{ s.percent }}">{{ s.percent }}%</progress>
+<p class="small">{{ s.percent }}% learned · {{ c.topics|length }} topics · {{ c.questions|length }} questions{% if s.due %} · <b>{{ s.due|length }} to review</b>{% endif %}</p>
+</a>
+{% endfor %}
+</div>
+{% endblock %}

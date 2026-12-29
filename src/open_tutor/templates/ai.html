@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}AI tutor{% endblock %}
+{% block main %}
+<h1>AI tutor</h1>
+<p class="lead">Optional. It explains a topic or your mistake when you ask. Code still checks every answer. It is <b>{% if ai %}on, using {{ ai.name }}{% else %}off{% endif %}</b>.</p>
+{% if saved %}<p class="box good" role="status">Saved.</p>{% endif %}
+{% if error %}<p class="box bad" role="alert">{{ error }}</p>{% endif %}
+<form class="card" method="post" action="/ai">
+<fieldset><legend>Service</legend>
+<label class="choice"><input type="radio" name="kind" value="openai"{% if form.PROVIDER != "anthropic" %} checked{% endif %}> OpenAI, a program on this computer, or another service that works like OpenAI</label>
+<label class="choice"><input type="radio" name="kind" value="anthropic"{% if form.PROVIDER == "anthropic" %} checked{% endif %}> Claude (Anthropic)</label></fieldset>
+<label for="model">Model</label><input id="model" name="model" value="{{ form.MODEL }}" required>
+<label for="url">Address <small>(leave empty for OpenAI and Claude)</small></label><input id="url" name="url" value="{{ form.BASE_URL }}" placeholder="http://localhost:11434/v1">
+<label for="key">Key <small>{% if has_key %}(one is saved; leave empty to keep it for the same service){% else %}(from the service's website; not needed for a program on this computer){% endif %}</small></label><input id="key" name="key" type="password" autocomplete="off">
+<button>Save</button></form>
+{% if ai %}<form method="post" action="/ai"><button class="quiet" name="off" value="1">Turn it off and forget the key</button></form>{% endif %}
+<div class="card"><h2>Free, on this computer</h2><p>Install <a href="https://ollama.com" rel="noreferrer">Ollama</a> and download a model with it. Keep the first choice, type the model's name and the address <code>http://localhost:11434/v1</code>. Nothing leaves your computer. The other services charge for use, and what you ask is sent to them.</p></div>
+{% endblock %}

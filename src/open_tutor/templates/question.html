@@ -1,0 +1,47 @@
+{% extends "base.html" %}{% import "_parts.html" as parts %}
+{% block title %}{{ q.title }}{% endblock %}
+{% block main %}
+<p class="small">{% for t, x in topics %}<a href="/c/{{ course.id }}/t/{{ t.id }}">{{ t.title }}</a> {{ parts.level(x) }} {% endfor %}</p>
+<h1>{{ q.title }}</h1>
+<section class="card">
+{{ q.prompt|md }}
+{% if last %}
+<div id="result" class="box {{ 'good' if last.correct else 'bad' }}">
+<b>{{ 'Right.' if last.correct else 'Not right yet.' }}</b> You answered
+{% if q.kind == 'choice' %}{{ last.answer }}.{% else %}<code>{{ last.answer }}</code>{% endif %}
+{% if not last.correct and q.feedback.get(last.answer) %}<br>{{ q.feedback[last.answer]|mdi }}{% endif %}
+{% if last.correct and last.help %}<br><small>Counted as solved with help.</small>{% endif %}
+</div>
+{% endif %}
+{% if unread %}<p class="box warn">{{ unread }} <small>This didn't count as an answer.</small></p>{% endif %}
+{% if not (last and last.correct) %}
+<form method="post" action="/c/{{ course.id }}/q/{{ q.id }}/answer" data-wait="Checking...">
+{% if q.kind == 'choice' %}
+<fieldset><legend>Choose one</legend>
+{% for k, v in q.choices.items() %}<label class="choice"><input type="radio" name="answer" value="{{ k }}" required> <b>{{ k }}</b> <span>{{ v|mdi }}</span></label>{% endfor %}
+</fieldset>
+{% else %}
+<label for="answer">Your answer{% if q.unit %} in {{ q.unit }}{% endif %}
+<small>{{ {'number': 'a number; sqrt(2) and 3/4 work too', 'expression': 'a formula, like 3x^2 or sqrt(a*b)',
+ 'matrix': 'like [[1, 2], [3, 4]], row by row; a vector is [1, 2]', 'set': 'all values, with commas between them',
+ 'basis': 'one or more vectors, like [1, 0], [0, 1]'}[q.kind] }}</small></label>
+<input id="answer" name="answer" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="400" value="{{ typed or '' }}" required>
+{% endif %}
+<button>Check</button>
+</form>
+{% endif %}
+</section>
+{% if q.hints and not (last and last.correct) %}
+<section id="hints" class="card"><h2>Hints</h2>
+{% if hints %}<ol>{% for h in hints %}<li>{{ h|mdi }}</li>{% endfor %}</ol>{% endif %}
+{% if hints|length < q.hints|length %}
+<form method="post" action="/c/{{ course.id }}/q/{{ q.id }}/hint"><button class="quiet">{{ 'Next hint' if hints else 'Show a hint' }}</button>
+<small>{{ q.hints|length - hints|length }} left. An answer after a hint counts as solved with help.</small></form>
+{% endif %}
+</section>
+{% endif %}
+{% if solution %}<section id="solution" class="card"><h2>Solution</h2>{{ q.solution|md }}</section>
+{% elif last %}<form method="post" action="/c/{{ course.id }}/q/{{ q.id }}/solution"><button class="quiet">Show the solution</button></form>{% endif %}
+{% if last %}<p><a class="button" href="/c/{{ course.id }}/next">Next question</a></p>{% endif %}
+{{ parts.talk_panel(ai, talk, ask_url, ask_error, asked, not last) }}
+{% endblock %}

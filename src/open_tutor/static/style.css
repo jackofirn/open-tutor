@@ -1,0 +1,42 @@
+:root { color-scheme: light dark; --bg: #f7f7f4; --card: #fff; --text: #1d2125; --soft: #5c646c; --line: #dcdedb;
+  --accent: #1f5fbf; --on-accent: #fff; --good: #1c7a45; --bad: #b23a2b; --warn: #8a5a00; }
+@media (prefers-color-scheme: dark) { :root { --bg: #14171a; --card: #1d2125; --text: #eceff1; --soft: #a3acb4;
+  --line: #343a40; --accent: #8ab8ff; --on-accent: #10151b; --good: #7fd6a0; --bad: #ff9d8f; --warn: #f0c36b; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 1rem/1.55 system-ui, sans-serif; }
+main { max-width: 46rem; margin: 0 auto; padding: 1rem 1rem 4rem; }
+.top { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; padding: .8rem 1rem; border-bottom: 1px solid var(--line); background: var(--card); }
+.top .ai { margin-left: auto; color: var(--soft); font-size: .875rem; }
+.brand { font-weight: 700; color: var(--text); text-decoration: none; }
+a { color: var(--accent); }
+h1 { font-size: 1.6rem; line-height: 1.25; margin: .6rem 0; } h2 { font-size: 1.1rem; margin: 1.4rem 0 .5rem; }
+.card h2:first-child { margin-top: 0; }
+.lead, .small, small { color: var(--soft); } .small, small { font-size: .875rem; }
+.card { display: block; background: var(--card); border: 1px solid var(--line); border-radius: .7rem; padding: 1.1rem; margin: 1rem 0; overflow-x: auto; }
+.card > :last-child { margin-bottom: 0; } .card > p:first-child { margin-top: 0; }
+.link { color: inherit; text-decoration: none; } .link:hover { border-color: var(--accent); }
+.grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); } .grid .card { margin: 0; }
+.next { display: flex; justify-content: space-between; align-items: center; gap: 1rem; } .next p { margin: 0; }
+progress { width: 100%; height: .5rem; accent-color: var(--accent); }
+.list { list-style: none; padding: 0; margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: .7rem; }
+.list li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem 1rem; padding: .7rem 1.1rem; }
+.list li + li { border-top: 1px solid var(--line); }
+.level { font-size: .8rem; padding: .1rem .55rem; border: 1px solid var(--line); border-radius: 1rem; color: var(--soft); white-space: nowrap; }
+.l2 { color: var(--warn); border-color: currentColor; } .l3, .l4 { color: var(--good); border-color: currentColor; }
+.l4 { font-weight: 700; } .miss { color: var(--bad); border-color: currentColor; }
+.box { border-left: 4px solid; padding: .6rem .9rem; margin: 1rem 0; background: var(--bg); }
+.good { border-color: var(--good); } .bad { border-color: var(--bad); } .warn { border-color: var(--warn); }
+button, .button { display: inline-block; font: inherit; font-weight: 600; padding: .55rem 1.1rem; border-radius: .5rem; cursor: pointer;
+  border: 1px solid var(--accent); background: var(--accent); color: var(--on-accent); text-decoration: none; }
+button.quiet { background: none; color: var(--accent); } button:disabled { opacity: .6; cursor: wait; }
+label, legend { display: block; margin: .8rem 0 .35rem; font-weight: 600; } label small { font-weight: 400; }
+input:not([type=radio]), textarea { width: 100%; font: inherit; padding: .6rem; margin-bottom: .8rem; border: 1px solid var(--soft); border-radius: .5rem; background: var(--bg); color: inherit; }
+#answer { font-family: ui-monospace, monospace; }
+fieldset { border: 0; padding: 0; margin: 0 0 1rem; }
+.choice { display: flex; gap: .6rem; align-items: baseline; font-weight: 400; padding: .6rem .8rem; border: 1px solid var(--line); border-radius: .5rem; cursor: pointer; }
+.choice:has(:checked) { border-color: var(--accent); }
+.note { display: flex; justify-content: space-between; align-items: start; gap: 1rem; } .note p { white-space: pre-wrap; margin-top: 0; }
+.msg { margin: .8rem 0; } .msg.user { margin-left: 3rem; padding: .1rem .9rem; background: var(--bg); border-radius: .7rem; white-space: pre-wrap; }
+math { font-size: 1.1em; } math[display=block] { margin: .8rem 0; }
+table { border-collapse: collapse; } th, td { border: 1px solid var(--line); padding: .3rem .6rem; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
